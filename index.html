@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#d9a870" />
   <title>Canal Road</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-OxkZ0JzL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DUnvBpro.css">
+  <script type="module" crossorigin src="./assets/index-8qEE6sp0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-a4xfAbB0.css">
 </head>
 <body>
   <canvas id="view" aria-label="Canal Road driving game"></canvas>
   <div id="hud">
-    <div id="speed"><b>0</b><span>km/h</span></div>
+    <div id="speed"><i data-side="-1"></i><b>0</b><span>km/h</span><i data-side="1"></i></div>
     <div id="score">
       <div id="safe">0</div>
       <div id="tick"></div>
@@ -28,16 +28,18 @@
     <div id="pop" aria-live="polite"></div>
     <div id="hint" hidden></div>
     <div id="corner">
-      <button id="view-swap" aria-label="Drive from inside the car" aria-pressed="false">Inside view</button>
+      <button id="view-swap" aria-label="Change view">View: behind</button>
       <button id="mute" aria-label="Sound on or off" aria-pressed="false">Sound on</button>
       <button id="music" aria-label="Music on or off" aria-pressed="false">Music on</button>
       <button id="pause" aria-label="Pause">Pause</button>
     </div>
   </div>
   <div id="touch" hidden>
+    <div id="signals"><i data-side="-1" role="button" aria-label="Left indicator"></i><i data-side="1" role="button" aria-label="Right indicator"></i></div>
     <div id="pad"><i data-side="-1"></i><i data-side="1"></i></div>
     <div id="right"><div id="josh">Josh</div><div id="dip">Dipper</div><div id="brake">Brake</div></div>
   </div>
+  <div id="photo" hidden><p>Drag to look around. Scroll or pinch to zoom.</p><button id="photo-done">Back</button></div>
   <div id="card" hidden role="status"><h1></h1><p id="total"></p><ul id="stars" hidden></ul><p id="text"></p><div id="rank" hidden><b></b><i><u></u></i><span></span></div><button id="go"></button><button id="over" hidden>Start over</button><button id="share" hidden>Challenge a friend on WhatsApp</button><button id="garage-open">Change trip or car</button></div>
   <div id="garage" hidden>
     <div id="trip"><button id="prevtrip" aria-label="Previous trip">‹</button><div><h1 id="trip-name"></h1><p id="trip-stars" role="img"></p></div><button id="nexttrip" aria-label="Next trip">›</button></div>
