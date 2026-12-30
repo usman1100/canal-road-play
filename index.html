@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-  <meta name="theme-color" content="#d9a870" />
+  <meta name="theme-color" content="#12171c" />
   <title>Canal Road</title>
-  <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-osdxPeyM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DJ-Hnqnf.css">
+  <meta name="description" content="Get someone across Lahore in one piece. A free driving game on Canal Road, in your browser." />
+  <meta property="og:title" content="Canal Road" />
+  <meta property="og:description" content="Get someone across Lahore in one piece. A free driving game on Canal Road, in your browser." />
+  <link rel="icon" type="image/svg+xml" href="./ui/icon.svg" />
+  <link rel="preload" href="./ui/archivo.woff" as="font" type="font/woff" crossorigin />
+  <script type="module" crossorigin src="./assets/index-oQ7qnXVE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CEYT8HHs.css">
 </head>
-<body>
+<body class="booting">
   <canvas id="view" aria-label="Canal Road driving game"></canvas>
   <div id="hud">
-    <div id="speed"><i data-side="-1"></i><b>0</b><span>km/h</span><i data-side="1"></i></div>
     <div id="score">
       <div id="safe">0</div>
       <div id="tick"></div>
@@ -20,38 +23,71 @@
       <div id="spare"></div>
       <div id="target"></div>
     </div>
-    <div id="top"><div id="next"></div><div id="line-ahead"><u></u></div><div id="care"></div></div>
+    <div id="top">
+      <div id="next"><b></b><span></span><small></small></div>
+      <div id="line-ahead"><u></u></div>
+      <div id="care"></div>
+      <div id="convoy" hidden></div>
+    </div>
     <div id="scene" aria-live="polite"></div>
-    <div id="mult"><b>×1</b><i></i><i></i><span></span></div>
-    <div id="meter"><i><u></u></i><span></span></div>
-    <div id="convoy" hidden></div>
-    <div id="pop" aria-live="polite"></div>
     <div id="hint" hidden></div>
+    <div id="pop" aria-live="polite"></div>
+    <div id="dash">
+      <div id="mult" class="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45" /><circle class="fill" cx="50" cy="50" r="45" pathLength="100" /></svg><b>×1</b><i></i><i></i><span></span></div>
+      <div id="speed" class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="track" d="M13.24 87A54 54 0 1 1 106.76 87" /><path class="fill" pathLength="100" d="M13.24 87A54 54 0 1 1 106.76 87" /></svg><i data-side="-1" data-icon="turn"></i><b>0</b><span>km/h</span><i data-side="1" data-icon="turn"></i></div>
+      <div id="meter" class="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45" /><circle class="fill" cx="50" cy="50" r="45" pathLength="100" /></svg><em data-icon="flame"></em><span></span></div>
+    </div>
     <div id="corner">
-      <button id="view-swap" aria-label="Change view">View: behind</button>
-      <button id="mute" aria-label="Sound on or off" aria-pressed="false">Sound on</button>
-      <button id="settings-open">Settings</button>
-      <button id="pause" aria-label="Pause">Pause</button>
+      <button id="view-swap" data-icon="camera" title="Change view (C)" aria-label="Change view"><span></span></button>
+      <button id="mute" title="Sound on or off" aria-pressed="false"></button>
+      <button id="settings-open" data-icon="sliders" title="Settings"><span class="sr">Settings</span></button>
+      <button id="pause" data-icon="pause" title="Pause (Esc)"><span class="sr">Pause</span></button>
     </div>
   </div>
   <div id="touch" hidden>
-    <div id="signals"><i data-side="-1" role="button" aria-label="Left indicator"></i><i data-side="1" role="button" aria-label="Right indicator"></i></div>
-    <div id="pad"><i data-side="-1"></i><i data-side="1"></i></div>
-    <div id="right"><div id="josh">Josh</div><div id="dip">Dipper</div><div id="brake">Brake</div></div>
+    <div id="signals"><i data-side="-1" data-icon="turn" role="button" aria-label="Left indicator"></i><i data-side="1" data-icon="turn" role="button" aria-label="Right indicator"></i></div>
+    <div id="pad"><i data-side="-1" data-icon="turn"></i><i data-side="1" data-icon="turn"></i></div>
+    <div id="right"><div id="josh" data-icon="flame">Josh</div><div id="dip" data-icon="beam">Dipper</div><div id="brake" data-icon="brake">Brake</div></div>
   </div>
   <div id="photo" hidden><p>Drag to look around. Scroll or pinch to zoom.</p><button id="photo-done">Back</button></div>
-  <div id="card" hidden role="status"><h1></h1><p id="total"></p><ul id="stars" hidden></ul><p id="text"></p><div id="rank" hidden><b></b><i><u></u></i><span></span></div><button id="go"></button><button id="over" hidden>Start over</button><button id="share" hidden>Challenge a friend on WhatsApp</button><button id="card-settings" hidden>Settings</button><button id="garage-open">Change trip or car</button></div>
+  <div id="card" hidden role="status">
+    <div id="report">
+      <p id="run"><span class="logo">Canal Road</span><span id="run-name"></span></p>
+      <h1></h1>
+      <ul id="stars" hidden></ul>
+      <p id="total"></p>
+      <div id="reached" hidden></div>
+      <p id="text"></p>
+      <dl id="facts" hidden></dl>
+      <dl id="keys" hidden></dl>
+      <div id="rank" hidden><b></b><i><u></u></i><span></span></div>
+    </div>
+    <div id="actions">
+      <button id="go"></button>
+      <button id="over" hidden>Start over</button>
+      <button id="share" data-icon="share" hidden><span class="does">Challenge on WhatsApp</span></button>
+      <button id="card-settings" hidden>Settings</button>
+      <button id="garage-open">Change trip or car</button>
+    </div>
+  </div>
   <div id="settings" hidden role="dialog" aria-labelledby="settings-title"><div id="settings-head"><h1 id="settings-title">Settings</h1><button id="settings-done">Done</button></div></div>
   <div id="garage" hidden>
-    <div id="trip"><button id="prevtrip" aria-label="Previous trip">‹</button><div><h1 id="trip-name"></h1><p id="trip-stars" role="img"></p></div><button id="nexttrip" aria-label="Next trip">›</button></div>
-    <p id="trip-line"></p>
-    <div id="pick"><button id="prev" aria-label="Previous car">‹</button><h2 id="name"></h2><button id="nextcar" aria-label="Next car">›</button></div>
-    <p id="title"></p><p id="dare" hidden></p>
-    <p id="line"></p>
-    <dl id="stats"></dl>
-    <div id="mood" role="group" aria-label="Conditions"><button data-mood="evening">Day</button><button data-mood="night">Night</button><button data-mood="smog">Smog</button></div>
-    <button id="drive">Drive</button>
-    <p id="credit">Road shape © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <a href="./snd/credits.txt" target="_blank" rel="noopener">Sound credits</a></p>
+    <header id="mast"><h1 class="logo">Canal Road</h1><div id="title"><b></b><i><u></u></i><span></span></div></header>
+    <section id="where" aria-label="Trip">
+      <p id="dare" hidden></p>
+      <h2>Choose a trip <span class="press"></span></h2>
+      <div id="trips" role="group" aria-label="Trips"></div>
+    </section>
+    <section id="ride" aria-label="Car">
+      <h2 id="name"></h2>
+      <p id="line"></p>
+      <dl id="stats"></dl>
+      <div id="cars" class="choice" role="group" aria-label="Cars"></div>
+      <div id="mood" class="choice" role="group" aria-label="Conditions"><button data-mood="evening" data-icon="sun">Day</button><button data-mood="night" data-icon="moon">Night</button><button data-mood="smog" data-icon="smog">Smog</button></div>
+      <button id="drive"></button>
+    </section>
+    <p id="credit">Road shape © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <a href="./snd/credits.txt" target="_blank" rel="noopener">Sound credits</a>. <a href="./ui/archivo-licence.txt" target="_blank" rel="noopener">Font</a></p>
   </div>
+  <div id="boot"><p class="logo">Canal Road</p><i><u></u></i><p id="boot-text">Starting the car</p></div>
 </body>
 </html>
